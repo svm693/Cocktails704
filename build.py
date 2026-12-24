@@ -20,6 +20,8 @@ def card(key, page, number):
     if alias:
         name += ' · ' + alias
     steps = ''.join(f'<li>{escape(s)}</li>' for s in d['steps'])
+    if d.get('source', '').startswith('https://'):
+        steps += f'<li><a href="{escape(d["source"])}">{escape(d["credit"])}</a></li>'
     return f"""<details>
     <summary><span>{number:02}</span><strong>{escape(name)}</strong>
     <em>{escape(d['notes'])}</em></summary>
@@ -35,8 +37,8 @@ for page, (title, date, path) in pages.items():
     else:
         selected = book['menus'][page]
         if selected is not None:
-            if not isinstance(selected, list) or not 3 <= len(selected) <= 5:
-                raise ValueError(f'{page} needs 3 to 5 drinks or null for a pending menu')
+            if not isinstance(selected, list) or not (1 if page == 'christmas' else 3) <= len(selected) <= 5:
+                raise ValueError(f'{page} has an invalid menu size')
             if len(set(selected)) != len(selected) or not set(selected) <= drinks.keys():
                 raise ValueError(f'{page} has duplicate or unknown drinks')
         keys = selected or []

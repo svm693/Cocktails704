@@ -115,10 +115,26 @@
         "Add directly in glass over ice and stir gently for 5–10 seconds"
       ],
       "notes": "Rum · Coke · optional lime"
+    },
+    "christmas-spritz": {
+      "name": "Christmas Aperol Spritz",
+      "notes": "Prosecco · Aperol · cranberry · orange · rosemary",
+      "steps": [
+        "3 oz chilled Prosecco",
+        "2 oz chilled Aperol",
+        "1 oz chilled cranberry juice cocktail",
+        "1 oz chilled club soda",
+        "1 cup ice, 1 orange half-wheel, 5–6 cranberries and 1 rosemary sprig",
+        "Nestle the orange and a few berries among the ice in a large wine glass. Pour the Prosecco along the inside of the glass, followed by Aperol, cranberry and soda. Stir once, gently. Tap the rosemary between your palms and garnish with it and the remaining berries."
+      ],
+      "credit": "Recipe by Laura Ritterman · Recipefairy",
+      "source": "https://recipefairy.com/winter-aperol-spritz/"
     }
   },
   "menus": {
-    "christmas": null,
+    "christmas": [
+      "christmas-spritz"
+    ],
     "nye": null,
     "wedding": [
       "toast",
