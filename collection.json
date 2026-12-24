@@ -1,0 +1,130 @@
+{
+  "drinks": {
+    "espresso": {
+      "name": "Espresso Martini — Classic",
+      "steps": [
+        "2 oz Vodka",
+        "1/2 oz Coffee liqueur",
+        "1 oz Espresso",
+        "1/2 oz Simple syrup",
+        "Add ingredients in a cocktail mixer over ice and stir for 15–20 seconds, double-strain and serve"
+      ],
+      "notes": "Vodka · espresso · coffee liqueur"
+    },
+    "decadent": {
+      "name": "Espresso Martini — Decadent",
+      "steps": [
+        "1.5 oz Baileys Chocolate Liqueur",
+        "0.75 oz Vodka",
+        "1 oz Fresh Espresso",
+        "0.25 oz Simple Syrup",
+        "Add ingredients in a cocktail mixer over ice and stir for 15–20 seconds, double-strain and serve"
+      ],
+      "notes": "Baileys chocolate · vodka · espresso"
+    },
+    "carajillo": {
+      "name": "Carajillo",
+      "steps": [
+        "1.5 oz Licor 43",
+        "1.5 oz Fresh Espresso",
+        "Add ingredients in a cocktail mixer over ice and stir for 15–20 seconds, double-strain and serve"
+      ],
+      "notes": "Licor 43 · fresh espresso"
+    },
+    "negroni": {
+      "name": "Negroni",
+      "steps": [
+        "1 oz Gin",
+        "1 oz Campari",
+        "1 oz Sweet Vermouth",
+        "Orange slice",
+        "Add ingredients directly in glass, stir gently for 5–10 seconds over ice"
+      ],
+      "notes": "Gin · Campari · sweet vermouth"
+    },
+    "paloma": {
+      "name": "Paloma",
+      "steps": [
+        "2 oz Tequila blanco or mezcal",
+        "1/2 oz Lime juice",
+        "4 oz Grapefruit soda",
+        "Add ingredients directly in glass, stir gently for 5–10 seconds over ice"
+      ],
+      "alias": "El diaaaablo",
+      "notes": "Tequila or mezcal · lime · grapefruit"
+    },
+    "spanish": {
+      "name": "Spanish Gin Tonic",
+      "steps": [
+        "2 oz Gin",
+        "4 oz Tonic water",
+        "Lemon wheel, thyme and juniper berries for garnish",
+        "Add ingredients directly in glass, stir gently for 5–10 seconds over ice"
+      ],
+      "notes": "Gin · tonic · thyme · juniper"
+    },
+    "pisco": {
+      "name": "Peruvian Pisco Sour",
+      "steps": [
+        "2 oz Pisco",
+        "1/2 oz Lemon juice",
+        "1/2 oz Lime juice",
+        "3/4 oz Simple syrup",
+        "1 Egg white",
+        "Add ingredients in a cocktail mixer and stir for 15–20 seconds without ice, then add ice and shake for 15–20 seconds, finally double-strain and serve",
+        "3 drops Angostura bitters for the finishing touch"
+      ],
+      "notes": "Pisco · citrus · egg white · bitters"
+    },
+    "george": {
+      "name": "El George",
+      "steps": [
+        "2 oz Scotch",
+        "3/4 oz Sweet vermouth",
+        "1/2 oz Benedictine",
+        "Lemon peel (yellow)"
+      ],
+      "notes": "Scotch · sweet vermouth · Bénédictine"
+    },
+    "toast": {
+      "name": "First Toast",
+      "steps": [
+        "4 oz Champagne or sparkling wine",
+        "Serve chilled in a flute or coupe"
+      ],
+      "notes": "Champagne or sparkling wine"
+    },
+    "cami": {
+      "name": "Cami’s One and Only",
+      "steps": [
+        "1.5 oz Mezcal",
+        "3/4 oz Lemon juice",
+        "1/2 oz Simple syrup",
+        "1/2 oz Orange liqueur",
+        "1 oz milk for clarification process",
+        "Serve cold over a large cube or neat after clarification"
+      ],
+      "notes": "Mezcal · lemon · orange liqueur · clarified with milk"
+    },
+    "clasico": {
+      "name": "El Clasico",
+      "steps": [
+        "2 oz Rum",
+        "4 oz Coke",
+        "Lime wedge optional",
+        "Add directly in glass over ice and stir gently for 5–10 seconds"
+      ],
+      "notes": "Rum · Coke · optional lime"
+    }
+  },
+  "menus": {
+    "christmas": null,
+    "nye": null,
+    "wedding": [
+      "toast",
+      "paloma",
+      "cami",
+      "clasico"
+    ]
+  }
+}

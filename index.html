@@ -1,502 +1,89 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SV Cocktails</title>
-
-  <!-- Fancy fonts (safe to fail; page still renders) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-  <style>
-    :root{
-      --bg0:#07060a;
-      --bg1:#0d0b14;
-      --card: rgba(255,255,255,0.07);
-      --stroke: rgba(255,255,255,0.14);
-      --text: rgba(255,255,255,0.92);
-      --muted: rgba(255,255,255,0.70);
-      --muted2: rgba(255,255,255,0.55);
-      --accent: rgba(255, 196, 98, 0.95);
-    }
-
-    *{ box-sizing: border-box; }
-    html, body { height: 100%; }
-    body{
-      margin:0;
-      color: var(--text);
-      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      line-height: 1.55;
-      background:
-        radial-gradient(900px 600px at 18% 8%, rgba(255,196,98,0.12), transparent 58%),
-        radial-gradient(760px 560px at 82% 14%, rgba(163,126,255,0.12), transparent 54%),
-        radial-gradient(700px 520px at 50% 100%, rgba(72,148,255,0.08), transparent 62%),
-        linear-gradient(165deg, #07060a 0%, #0d0b14 55%, #111126 100%);
-    }
-
-    .wrap{
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 22px 14px 60px;
-    }
-
-    header{
-      text-align:center;
-      padding: 14px 8px 10px;
-    }
-
-    .title{
-      font-family: "Cormorant Garamond", serif;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      font-size: clamp(2.0rem, 7vw, 3.3rem);
-      margin: 0 0 6px 0;
-    }
-
-    .subtitle{
-      margin: 0 auto;
-      max-width: 760px;
-      color: var(--muted);
-      font-size: 0.98rem;
-    }
-
-    /* Search */
-    .searchbar{
-      margin: 14px auto 0;
-      max-width: 780px;
-      display: grid;
-      gap: 10px;
-    }
-
-    .searchrow{
-      display:flex;
-      gap:10px;
-      align-items: stretch;
-      justify-content:center;
-      flex-wrap: wrap;
-    }
-
-    .searchwrap{
-      flex: 1 1 320px;
-      min-width: 240px;
-      display:flex;
-      align-items:center;
-      gap:10px;
-      padding: 12px 12px;
-      border-radius: 14px;
-      border: 1px solid var(--stroke);
-      background: rgba(255,255,255,0.06);
-      box-shadow: 0 12px 35px rgba(0,0,0,0.28);
-    }
-
-    .searchicon{
-      width: 18px; height: 18px;
-      opacity: 0.85;
-      flex: 0 0 auto;
-    }
-
-    #search{
-      width: 100%;
-      border: none;
-      outline: none;
-      background: transparent;
-      color: var(--text);
-      font-size: 1rem;
-      font-weight: 500;
-    }
-    #search::placeholder{ color: rgba(255,255,255,0.45); }
-
-    .btn{
-      flex: 0 0 auto;
-      border: 1px solid var(--stroke);
-      background: rgba(255,255,255,0.06);
-      color: rgba(255,255,255,0.78);
-      padding: 12px 14px;
-      border-radius: 14px;
-      cursor: pointer;
-      font-weight: 650;
-      font-size: 0.95rem;
-      box-shadow: 0 12px 35px rgba(0,0,0,0.22);
-    }
-    .btn:active{ transform: translateY(1px); }
-
-    .searchhelp{
-      margin:0;
-      color: var(--muted2);
-      font-size: 0.88rem;
-    }
-
-    .no-results{
-      display:none;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1px solid var(--stroke);
-      background: rgba(255,255,255,0.05);
-      color: rgba(255,255,255,0.78);
-      text-align:left;
-    }
-
-    /* Layout */
-    .grid{
-      margin-top: 16px;
-      display:grid;
-      gap: 14px;
-      grid-template-columns: 1fr;
-    }
-    @media (min-width: 900px){
-      .grid{ grid-template-columns: 1fr 1fr; gap: 18px; }
-      .span2{ grid-column: 1 / -1; }
-    }
-
-    section.card{
-      background: var(--card);
-      border: 1px solid var(--stroke);
-      border-radius: 18px;
-      padding: 16px 16px 12px;
-      box-shadow: 0 14px 45px rgba(0,0,0,0.35);
-    }
-
-    .section-head{
-      display:flex;
-      align-items:baseline;
-      justify-content:space-between;
-      gap: 12px;
-      padding-bottom: 10px;
-      margin-bottom: 10px;
-      border-bottom: 1px solid rgba(255,255,255,0.10);
-    }
-
-    .section-title{
-      font-family: "Cormorant Garamond", serif;
-      font-weight: 700;
-      font-size: clamp(1.72rem, 4.8vw, 1.92rem);
-      margin:0;
-    }
-    .section-note{
-      color: var(--muted2);
-      font-size: 0.86rem;
-      margin:0;
-      white-space:nowrap;
-    }
-
-    .drink{
-      padding: 12px 0;
-      border-bottom: 1px dashed rgba(255,255,255,0.12);
-    }
-    .drink:last-child{ border-bottom:none; }
-
-    .drink-name{
-      display:flex;
-      align-items:baseline;
-      justify-content:space-between;
-      gap:12px;
-      margin:0 0 6px 0;
-      font-family: "Cormorant Garamond", serif;
-      font-weight: 700;
-      font-size: 1.25rem;
-      color: rgba(255,255,255,0.95);
-    }
-
-    ul{
-      margin: 0;
-      padding-left: 18px;
-      color: var(--muted);
-    }
-    li{ margin: 4px 0; }
-
-    .note{
-      color: var(--muted2);
-      font-size: 0.95rem;
-      margin: 6px 0 0 0;
-    }
-
-    .columns{
-      display:grid;
-      gap: 12px;
-      grid-template-columns: 1fr;
-    }
-    @media (min-width: 680px){
-      .columns{ grid-template-columns: 1fr 1fr; }
-    }
-
-    .listblock{
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 14px;
-      padding: 14px 14px 12px;
-    }
-    .listblock h4{
-      margin:0 0 8px 0;
-      font-family: "Cormorant Garamond", serif;
-      font-size: 1.18rem;
-      color: rgba(255,255,255,0.95);
-    }
-    .divider{
-      height: 1px;
-      margin: 16px 0 10px;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.20), transparent);
-    }
-
-
-    @media (max-width: 680px){
-      .wrap{
-        padding: 18px 12px 46px;
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SV Cocktails</title>
+<link rel="stylesheet" href="./bar.css">
+</head><body class="library">
+<nav><a href="./christmas/2026/">Christmas</a><a href="./nye/2026/">New Year’s Eve</a><a href="./wedding/">Wedding</a></nav>
+<header>
+<svg viewBox="0 0 120 84" width="94" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+<path d="M23 19H97L60 53Z M60 53V77M41 77H79M35 30H85M48 38L82 3"/>
+<ellipse cx="59" cy="28" rx="7" ry="5" fill="currentColor" transform="rotate(-38 59 28)"/>
+<path d="M16 35Q16 48 7 48Q16 48 16 61Q16 48 25 48Q16 48 16 35M98 40Q98 57 85 57Q98 57 98 74Q98 57 111 57Q98 57 98 40"/>
+</svg>
+<p>The house collection</p><h1>SV Cocktails</h1>
+<div>Tap a drink for the recipe · Serves one</div>
+</header>
+<main>
+<input type="search" placeholder="Find a drink or ingredient" aria-label="Find a drink or ingredient">
+    <p id="empty" hidden>No matches. Try another ingredient.</p>
+    <script>
+    const fold = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'');
+    document.querySelector('input').oninput = e => {
+      const query = fold(e.target.value.trim());
+      let count = 0;
+      for (const item of document.querySelectorAll('details')) {
+        item.hidden = !fold(item.textContent).includes(query);
+        if (!item.hidden) count++;
       }
-      .grid{
-        margin-top: 14px;
-        gap: 12px;
-      }
-      section.card{
-        padding: 14px 14px 10px;
-      }
-      .section-head{
-        padding-bottom: 8px;
-        margin-bottom: 8px;
-      }
-    }
-
-    .hidden{ display:none !important; }
-
-
-    noscript{
-      display:block;
-      max-width: 780px;
-      margin: 10px auto 0;
-      padding: 12px 14px;
-      border: 1px solid var(--stroke);
-      border-radius: 14px;
-      background: rgba(255,255,255,0.05);
-      color: rgba(255,255,255,0.78);
-      text-align:left;
-    }
-  </style>
-</head>
-
-<body>
-  <div class="wrap">
-    <header>
-      <h1 class="title">SV Cocktails<span style="color:var(--accent)">*</span></h1>
-      <p class="subtitle">
-        All measurements are posted in ounces (oz) for <strong>1 drink</strong> — scale accordingly for multiple drinks.
-      </p>
-
-      <div class="searchbar">
-        <div class="searchrow">
-          <div class="searchwrap">
-            <svg class="searchicon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" stroke="rgba(255,255,255,0.75)" stroke-width="2"/>
-              <path d="M16.5 16.5 21 21" stroke="rgba(255,255,255,0.75)" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-            <input id="search" type="search" placeholder="Search drinks or ingredients (e.g., gin, espresso, pineapple)..." autocomplete="off" />
-          </div>
-          <button class="btn" id="clearBtn" type="button">Clear</button>
-        </div>
-        <p class="searchhelp">Search matches drink names + ingredients + instructions. Sections with no matches will collapse.</p>
-        <div class="no-results" id="noResults">No matches. Try “rum”, “vermouth”, “Licor 43”, “Malibu”.</div>
-
-        <noscript>
-          Your browser has JavaScript disabled. The menu will still display, but search won’t work.
-        </noscript>
-      </div>
-    </header>
-
-    <div class="grid" id="menuGrid">
-
-      <!-- Wake up -->
-      <section class="card menu-section">
-        <div class="section-head">
-          <h2 class="section-title">Wake up!!</h2>
-          <p class="section-note">Coffee forward</p>
-        </div>
-
-        <div class="drink menu-item" data-search="Espresso Martini Classic Vodka Coffee liqueur Espresso Simple syrup stir double-strain">
-          <div class="drink-name"><span>Espresso Martini — Classic</span></div>
-          <ul>
-            <li>2 oz Vodka</li>
-            <li>1/2 oz Coffee liqueur</li>
-            <li>1 oz Espresso</li>
-            <li>1/2 oz Simple syrup</li>
-            <li>Add ingredients in a cocktail mixer over ice and stir for 15–20 seconds, double-strain and serve</li>
-          </ul>
-        </div>
-
-        <div class="drink menu-item" data-search="Espresso Martini Decadent Baileys Chocolate Liqueur Vodka Fresh Espresso Simple Syrup stir double-strain">
-          <div class="drink-name"><span>Espresso Martini — Decadent</span></div>
-          <ul>
-            <li>1.5 oz Baileys Chocolate Liqueur</li>
-            <li>0.75 oz Vodka</li>
-            <li>1 oz Fresh Espresso</li>
-            <li>0.25 oz Simple Syrup</li>
-            <li>Add ingredients in a cocktail mixer over ice and stir for 15–20 seconds, double-strain and serve</li>
-          </ul>
-        </div>
-
-        <div class="drink menu-item" data-search="Carajillo Licor 43 Fresh Espresso stir double-strain">
-          <div class="drink-name"><span>Carajillo</span></div>
-          <ul>
-            <li>1.5 oz Licor 43</li>
-            <li>1.5 oz Fresh Espresso</li>
-            <li>Add ingredients in a cocktail mixer over ice and stir for 15–20 seconds, double-strain and serve</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- Fancy a drink -->
-      <section class="card span2 menu-section">
-        <div class="section-head">
-          <h2 class="section-title">Fancy a drink?</h2>
-          <p class="section-note">Built in glass</p>
-        </div>
-
-        <div class="drink menu-item" data-search="Negroni Gin Campari Sweet Vermouth Orange slice stir built in glass">
-          <div class="drink-name"><span>Negroni</span></div>
-          <ul>
-            <li>1 oz Gin</li>
-            <li>1 oz Campari</li>
-            <li>1 oz Sweet Vermouth</li>
-            <li>Orange slice</li>
-            <li>Add ingredients directly in glass, stir gently for 5–10 seconds over ice</li>
-          </ul>
-        </div>
-
-        <div class="drink menu-item" data-search="Paloma Tequila Mezcal Lime juice Grapefruit soda built in glass">
-          <div class="drink-name"><span>Paloma</span></div>
-          <ul>
-            <li>2 oz Tequila blanco or mezcal</li>
-            <li>1/2 oz Lime juice</li>
-            <li>4 oz Grapefruit soda</li>
-            <li>Add ingredients directly in glass, stir gently for 5–10 seconds over ice</li>
-          </ul>
-        </div>
-
-        <div class="drink menu-item" data-search="Spanish Gin Tonic Gin Tonic water Lemon wheel Thyme Juniper berries garnish">
-          <div class="drink-name"><span>Spanish Gin Tonic</span></div>
-          <ul>
-            <li>2 oz Gin</li>
-            <li>4 oz Tonic water</li>
-            <li>Lemon wheel, thyme and juniper berries for garnish</li>
-            <li>Add ingredients directly in glass, stir gently for 5–10 seconds over ice</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- Pour n' Go -->
-      <section class="card span2 menu-section">
-        <div class="section-head">
-          <h2 class="section-title">Pour n’ Go</h2>
-          <p class="section-note">No mixing required</p>
-        </div>
-
-        <div class="columns">
-          <div class="listblock menu-item" data-search="Whisky Toki Suntory Japanese Old Forester Bourbon Jack Daniels Tennessee Honey sold out">
-            <h4>Whisky</h4>
-            <ul>
-              <li>Toki — Suntory Whisky (Japanese)</li>
-              <li>Old Forester — Bourbon Whisky</li>
-            </ul>
-          </div>
-
-          <div class="listblock">
-            <div class="menu-item" data-search="Gin Roku Gin Japanese">
-              <h4>Gin</h4>
-              <ul>
-                <li>Roku Gin — Japanese</li>
-              </ul>
-            </div>
-
-            <div class="divider"></div>
-
-            <div class="menu-item" data-search="Ron Rum Diamond Reserve Spiced Rum Barcelo Gran Añejo Dark Barceló Imperial Onyx">
-              <h4>Ron</h4>
-              <ul>
-                <li>Diamond Reserve — Spiced Rum</li>
-                <li>Barceló Gran Añejo Dark</li>
-                <li>Barceló Imperial Onyx</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Shaky-Shaky -->
-      <section class="card span2 menu-section">
-        <div class="section-head">
-          <h2 class="section-title">Shaky-Shaky!!</h2>
-          <p class="section-note">Shaken</p>
-        </div>
-
-        <div class="drink menu-item" data-search="Peruvian Pisco Sour Pisco Lemon juice Lime juice Simple syrup Egg white shake Angostura bitters double-strain">
-          <div class="drink-name"><span>Peruvian Pisco Sour</span></div>
-          <ul>
-            <li>2 oz Pisco</li>
-            <li>1/2 oz Lemon juice</li>
-            <li>1/2 oz Lime juice</li>
-            <li>3/4 oz Simple syrup</li>
-            <li>1 Egg white</li>
-            <li>Add ingredients in a cocktail mixer and stir for 15–20 seconds without ice, then add ice and shake for 15–20 seconds, finally double-strain and serve</li>
-            <li>3 drops Angostura bitters for the finishing touch</li>
-          </ul>
-        </div>
-
-        <div class="drink menu-item" data-search="El George Scotch Sweet vermouth Benedictine Lemon peel">
-          <div class="drink-name"><span>El George</span></div>
-          <ul>
-            <li>2 oz Scotch</li>
-            <li>3/4 oz Sweet vermouth</li>
-            <li>1/2 oz Benedictine</li>
-            <li>Lemon peel (yellow)</li>
-          </ul>
-        </div>
-      </section>
-
-    </div>
-
-    <footer>Event date · April 2026</footer>
-
-
-  </div>
-
-  <script>
-    (function () {
-      const searchInput = document.getElementById('search');
-      const clearBtn = document.getElementById('clearBtn');
-      const noResults = document.getElementById('noResults');
-
-      const items = Array.from(document.querySelectorAll('.menu-item'));
-      const sections = Array.from(document.querySelectorAll('.menu-section'));
-
-      function applyFilter() {
-        const q = (searchInput.value || '').trim().toLowerCase();
-        let visibleCount = 0;
-
-        items.forEach(item => {
-          const hay = (item.getAttribute('data-search') || item.textContent || '').toLowerCase();
-          const show = q === '' ? true : hay.includes(q);
-          item.classList.toggle('hidden', !show);
-          if (show) visibleCount++;
-        });
-
-        sections.forEach(sec => {
-          const secItems = Array.from(sec.querySelectorAll('.menu-item'));
-          const anyVisible = secItems.some(i => !i.classList.contains('hidden'));
-          sec.classList.toggle('hidden', !anyVisible);
-        });
-
-        noResults.style.display = (q !== '' && visibleCount === 0) ? 'block' : 'none';
-      }
-
-      searchInput.addEventListener('input', applyFilter);
-      clearBtn.addEventListener('click', () => {
-        searchInput.value = '';
-        applyFilter();
-        searchInput.focus();
-      });
-
-      // Initial render
-      applyFilter();
-    })();
-  </script>
-</body>
-</html>
+      document.getElementById('empty').hidden = count !== 0;
+    };
+    </script>
+<details>
+    <summary><span>01</span><strong>Cami’s One and Only</strong>
+    <em>Mezcal · lemon · orange liqueur · clarified with milk</em></summary>
+    <ul><li>1.5 oz Mezcal</li><li>3/4 oz Lemon juice</li><li>1/2 oz Simple syrup</li><li>1/2 oz Orange liqueur</li><li>1 oz milk for clarification process</li><li>Serve cold over a large cube or neat after clarification</li></ul>
+    </details>
+<details>
+    <summary><span>02</span><strong>Carajillo</strong>
+    <em>Licor 43 · fresh espresso</em></summary>
+    <ul><li>1.5 oz Licor 43</li><li>1.5 oz Fresh Espresso</li><li>Add ingredients in a cocktail mixer over ice and stir for 15–20 seconds, double-strain and serve</li></ul>
+    </details>
+<details>
+    <summary><span>03</span><strong>El Clasico</strong>
+    <em>Rum · Coke · optional lime</em></summary>
+    <ul><li>2 oz Rum</li><li>4 oz Coke</li><li>Lime wedge optional</li><li>Add directly in glass over ice and stir gently for 5–10 seconds</li></ul>
+    </details>
+<details>
+    <summary><span>04</span><strong>El George</strong>
+    <em>Scotch · sweet vermouth · Bénédictine</em></summary>
+    <ul><li>2 oz Scotch</li><li>3/4 oz Sweet vermouth</li><li>1/2 oz Benedictine</li><li>Lemon peel (yellow)</li></ul>
+    </details>
+<details>
+    <summary><span>05</span><strong>Espresso Martini — Classic</strong>
+    <em>Vodka · espresso · coffee liqueur</em></summary>
+    <ul><li>2 oz Vodka</li><li>1/2 oz Coffee liqueur</li><li>1 oz Espresso</li><li>1/2 oz Simple syrup</li><li>Add ingredients in a cocktail mixer over ice and stir for 15–20 seconds, double-strain and serve</li></ul>
+    </details>
+<details>
+    <summary><span>06</span><strong>Espresso Martini — Decadent</strong>
+    <em>Baileys chocolate · vodka · espresso</em></summary>
+    <ul><li>1.5 oz Baileys Chocolate Liqueur</li><li>0.75 oz Vodka</li><li>1 oz Fresh Espresso</li><li>0.25 oz Simple Syrup</li><li>Add ingredients in a cocktail mixer over ice and stir for 15–20 seconds, double-strain and serve</li></ul>
+    </details>
+<details>
+    <summary><span>07</span><strong>First Toast</strong>
+    <em>Champagne or sparkling wine</em></summary>
+    <ul><li>4 oz Champagne or sparkling wine</li><li>Serve chilled in a flute or coupe</li></ul>
+    </details>
+<details>
+    <summary><span>08</span><strong>Negroni</strong>
+    <em>Gin · Campari · sweet vermouth</em></summary>
+    <ul><li>1 oz Gin</li><li>1 oz Campari</li><li>1 oz Sweet Vermouth</li><li>Orange slice</li><li>Add ingredients directly in glass, stir gently for 5–10 seconds over ice</li></ul>
+    </details>
+<details>
+    <summary><span>09</span><strong>Paloma · El diaaaablo</strong>
+    <em>Tequila or mezcal · lime · grapefruit</em></summary>
+    <ul><li>2 oz Tequila blanco or mezcal</li><li>1/2 oz Lime juice</li><li>4 oz Grapefruit soda</li><li>Add ingredients directly in glass, stir gently for 5–10 seconds over ice</li></ul>
+    </details>
+<details>
+    <summary><span>10</span><strong>Peruvian Pisco Sour</strong>
+    <em>Pisco · citrus · egg white · bitters</em></summary>
+    <ul><li>2 oz Pisco</li><li>1/2 oz Lemon juice</li><li>1/2 oz Lime juice</li><li>3/4 oz Simple syrup</li><li>1 Egg white</li><li>Add ingredients in a cocktail mixer and stir for 15–20 seconds without ice, then add ice and shake for 15–20 seconds, finally double-strain and serve</li><li>3 drops Angostura bitters for the finishing touch</li></ul>
+    </details>
+<details>
+    <summary><span>11</span><strong>Spanish Gin Tonic</strong>
+    <em>Gin · tonic · thyme · juniper</em></summary>
+    <ul><li>2 oz Gin</li><li>4 oz Tonic water</li><li>Lemon wheel, thyme and juniper berries for garnish</li><li>Add ingredients directly in glass, stir gently for 5–10 seconds over ice</li></ul>
+    </details>
+</main>
+<footer><a href="april-2026.html">April 2026 menu &amp; bottle list ↗</a><p>SV Cocktails</p></footer>
+</body></html>
