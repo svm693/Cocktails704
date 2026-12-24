@@ -118,18 +118,8 @@
     }
   },
   "menus": {
-    "christmas": [
-      "spanish",
-      "cami",
-      "george",
-      "decadent"
-    ],
-    "nye": [
-      "toast",
-      "paloma",
-      "pisco",
-      "espresso"
-    ],
+    "christmas": null,
+    "nye": null,
     "wedding": [
       "toast",
       "paloma",
