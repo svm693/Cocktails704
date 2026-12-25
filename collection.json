@@ -20,13 +20,16 @@
         "0.25 oz Simple Syrup",
         "Add ingredients in a cocktail mixer over ice and stir for 15–20 seconds, double-strain and serve"
       ],
-      "notes": "Baileys chocolate · vodka · espresso"
+      "notes": "Baileys chocolate · vodka · espresso",
+      "alias": "Frozen Hot Chocolate Martini",
+      "source": "https://www.brit.co/chocolate-martini-recipe/",
+      "credit": "Brit + Co"
     },
     "carajillo": {
       "name": "Carajillo",
       "steps": [
-        "1.5 oz Licor 43",
-        "1.5 oz Fresh Espresso",
+        "2 oz Licor 43",
+        "2 oz fresh espresso",
         "Add ingredients in a cocktail mixer over ice and stir for 15–20 seconds, double-strain and serve"
       ],
       "notes": "Licor 43 · fresh espresso"
@@ -71,20 +74,24 @@
         "1/2 oz Lime juice",
         "3/4 oz Simple syrup",
         "1 Egg white",
-        "Add ingredients in a cocktail mixer and stir for 15–20 seconds without ice, then add ice and shake for 15–20 seconds, finally double-strain and serve",
+        "Dry shake for 15–20 seconds, then shake with ice for another 15–20 seconds. Double-strain.",
         "3 drops Angostura bitters for the finishing touch"
       ],
-      "notes": "Pisco · citrus · egg white · bitters"
+      "notes": "Pisco · citrus · egg white · bitters",
+      "batch_multiplier": 6
     },
     "george": {
-      "name": "El George",
+      "name": "Bobby Burns",
       "steps": [
-        "2 oz Scotch",
+        "2 oz blended Scotch whisky",
         "3/4 oz Sweet vermouth",
         "1/2 oz Benedictine",
         "Lemon peel (yellow)"
       ],
-      "notes": "Scotch · sweet vermouth · Bénédictine"
+      "notes": "Scotch · sweet vermouth · Bénédictine",
+      "alias": "El George",
+      "source": "https://whiskyadvocate.com/bobby-burns-cocktail/",
+      "credit": "Whisky Advocate"
     },
     "toast": {
       "name": "First Toast",
@@ -125,6 +132,227 @@
         "1 oz chilled cranberry juice cocktail",
         "1 oz chilled club soda",
         "1 cup ice, 1 orange half-wheel, 5–6 cranberries and 1 rosemary sprig"
+      ]
+    },
+    "espresso-blanco": {
+      "name": "Espresso Martini — Tequila Blanco",
+      "notes": "Blanco tequila · coffee liqueur · Licor 43",
+      "steps": [
+        "1½ oz (45 mL) blanco tequila",
+        "1 oz (30 mL) coffee liqueur",
+        "½ oz (15 mL) Licor 43",
+        "2 oz (60 mL) espresso"
+      ]
+    },
+    "espresso-reposado": {
+      "name": "Espresso Martini — Reposado",
+      "notes": "Reposado · espresso · Kahlúa · Cointreau",
+      "steps": [
+        "45 mL (1½ oz) Tequila 8 Reposado",
+        "60 mL (2 oz) espresso",
+        "30 mL (1 oz) Kahlúa",
+        "10 mL (about ⅓ oz) Cointreau",
+        "Salt"
+      ]
+    },
+    "espresso-salted": {
+      "name": "Espresso Martini — Sea Salt",
+      "notes": "Vodka, tequila or mezcal · coffee liqueur · espresso",
+      "steps": [
+        "1½ oz vodka, El Tequileño Blanco or 400 Conejos mezcal",
+        "¾ oz coffee liqueur",
+        "1 oz espresso",
+        "Omit the simple syrup. After pouring, add salt to the shaker and shake the remainder without ice for extra foam.",
+        "Garnish with sea salt chocolate and a coffee bean."
+      ]
+    },
+    "malibu": {
+      "name": "Piña Colada Malibu",
+      "notes": "Malibu · pineapple · coconut",
+      "steps": [
+        "1 oz Malibu",
+        "1½ oz pineapple juice",
+        "½ oz coconut cream"
+      ]
+    },
+    "margarita": {
+      "name": "Margarita",
+      "notes": "Blanco tequila or mezcal · Cointreau · lime",
+      "steps": [
+        "1½ oz blanco tequila or mezcal",
+        "1 oz Cointreau",
+        "¾ oz lime juice",
+        "½ oz simple syrup (optional)"
+      ]
+    },
+    "mojito": {
+      "name": "Mojito",
+      "notes": "White rum · mint · lime · soda",
+      "steps": [
+        "5 mint leaves",
+        "1½ oz white rum",
+        "¾ oz lime juice",
+        "¾ oz simple syrup",
+        "1½ oz club soda"
+      ]
+    },
+    "aperol": {
+      "name": "Aperol Spritz",
+      "notes": "Prosecco · Aperol · orange",
+      "steps": [
+        "3 oz Prosecco",
+        "2 oz Aperol",
+        "1 oz club soda",
+        "Orange slice"
+      ]
+    },
+    "flower": {
+      "name": "Flower Drop",
+      "notes": "Vodka · Grand Marnier · lime · soda",
+      "steps": [
+        "1½ oz vodka",
+        "1 oz Grand Marnier",
+        "½ oz lime juice",
+        "4 oz club soda"
+      ],
+      "alias": "Vodka St Germain"
+    },
+    "white-lady": {
+      "name": "White Lady",
+      "notes": "Gin · orange liqueur · lemon · egg white",
+      "steps": [
+        "1½ oz gin",
+        "1 oz orange liqueur or triple sec",
+        "½ oz lemon juice",
+        "1 egg white",
+        "Dry shake first, then shake with ice."
+      ]
+    },
+    "gin-tonic": {
+      "name": "Gin Tonic",
+      "notes": "Gin · Jack Rudy tonic syrup · soda",
+      "steps": [
+        "2 oz gin",
+        "½ oz Jack Rudy tonic syrup",
+        "5 oz soda water"
+      ]
+    },
+    "gin-toasty": {
+      "name": "Gin Toasty",
+      "notes": "Gin · tonic syrup · orange twist",
+      "steps": [
+        "3½ oz hot water",
+        "1¾ oz gin",
+        "¾ oz tonic syrup",
+        "Orange peel twist"
+      ]
+    },
+    "vesper": {
+      "name": "Vesper",
+      "notes": "Gin · vodka · Lillet Blanc",
+      "steps": [
+        "3 oz gin",
+        "1 oz vodka",
+        "½ oz Lillet Blanc aperitif"
+      ]
+    },
+    "hugo": {
+      "name": "Hugo Spritz",
+      "notes": "Elderflower · mint · Prosecco · lime",
+      "steps": [
+        "1 oz elderflower liqueur",
+        "Mint leaves",
+        "5 oz Prosecco",
+        "½ oz lime juice",
+        "1 oz sparkling water"
+      ]
+    },
+    "lychee": {
+      "name": "Lychee Martini",
+      "notes": "Vodka · dry vermouth · lychee · lime",
+      "steps": [
+        "1 cup ice",
+        "2 oz vodka",
+        "½ oz dry vermouth",
+        "1 oz (2 tbsp) syrup from canned lychees",
+        "1 tbsp lime juice",
+        "Stir with ice and garnish with 2 canned lychees."
+      ]
+    },
+    "dirty": {
+      "name": "Extra-Dirty Dry Martini",
+      "notes": "Bombay gin · vermouth · olive brine",
+      "steps": [
+        "2 oz Bombay gin",
+        "¼ oz vermouth",
+        "1 oz olive brine"
+      ]
+    },
+    "classical": {
+      "name": "Classical Martini",
+      "notes": "Gin · vermouth · olive brine",
+      "steps": [
+        "2½ oz gin",
+        "½ oz vermouth",
+        "1 oz olive brine"
+      ]
+    },
+    "puerta": {
+      "name": "La Puerta",
+      "notes": "Mezcal · Grand Marnier · lime · agave",
+      "steps": [
+        "1½ oz mezcal",
+        "¾ oz Grand Marnier",
+        "1 oz lime juice",
+        "1 oz agave syrup"
+      ],
+      "batch_notes": [
+        279,
+        139.5,
+        186,
+        186
+      ]
+    },
+    "ranch": {
+      "name": "Ranch Water",
+      "notes": "Blanco tequila · lime · sparkling water",
+      "steps": [
+        "1½ oz silver (blanco) tequila",
+        "1 oz fresh lime juice, or ½ oz for less tartness",
+        "6 oz sparkling water, preferably Topo Chico or Mineragua",
+        "Lime wedges"
+      ]
+    },
+    "rob-roy": {
+      "name": "Rob Roy",
+      "notes": "Scotch · sweet vermouth · bitters · cherry",
+      "steps": [
+        "2 oz blended Scotch whisky",
+        "1 oz sweet vermouth",
+        "2 dashes Angostura bitters",
+        "Maraschino cherry"
+      ]
+    },
+    "manhattan": {
+      "name": "Manhattan",
+      "notes": "Rye or bourbon · sweet vermouth · bitters",
+      "steps": [
+        "2 oz rye whiskey for a drier, spicier drink or bourbon for a sweeter, rounder one",
+        "1 oz sweet vermouth",
+        "2 dashes Angostura bitters",
+        "1 cocktail cherry"
+      ]
+    },
+    "old-fashioned": {
+      "name": "Old Fashioned",
+      "notes": "Bourbon or rye · sugar · aromatic bitters · orange",
+      "steps": [
+        "2 oz bourbon for vanilla and caramel notes or rye whiskey for a drier, spicier finish",
+        "1 tsp granulated, demerara or brown sugar, or ¼–½ oz simple syrup or rich demerara syrup",
+        "2–3 dashes Angostura aromatic bitters",
+        "1–2 dashes orange bitters (optional)",
+        "1–2 tsp water if using solid sugar",
+        "Orange twist and an optional Luxardo cherry"
       ]
     }
   },
