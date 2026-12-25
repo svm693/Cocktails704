@@ -49,14 +49,20 @@ for page, (title, date, path) in pages.items():
     if library:
         nav = '<a href="./special-occasions/">Special Occasions</a>'
     elif page == 'occasions':
-        prompt = 'Choose an occasion to see its menu.'
+        prompt = ''
         events = [(title + ' · Wedding' if key == 'wedding' else title, date, path) for key, (title, date, path) in pages.items()
                   if key in book['menus']]
         events.append(('April menu & bottle list', 'April 2026', 'april-2026.html'))
-        cards = '\n'.join(
-            f'<a class="event" href="{prefix}{url}"><strong>{escape(label)}</strong>'
-            f'<em>{escape(when)}</em><span aria-hidden="true">→</span></a>'
+        rows = '\n'.join(
+            f'<li><a class="event" href="{prefix}{url}"><div>{escape(label)}</div>'
+            f'<em>{escape(when)}</em><span aria-hidden="true">→</span></a></li>'
             for label, when, url in events)
+        cards = f"""<details class="occasion-picker">
+<summary>Choose an occasion</summary>
+<ul>
+{rows}
+</ul>
+</details>"""
     else:
         nav += f'<a href="{prefix}special-occasions/">Special Occasions</a>'
     if page == 'wedding':
@@ -81,7 +87,7 @@ for page, (title, date, path) in pages.items():
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title) if library else escape(title) + ' · SV Cocktails'}</title>
-<link rel="stylesheet" href="{prefix}bar.css">
+<link rel="stylesheet" href="{prefix}bar.css{"?v=occasions2" if page == "occasions" else ""}">
 </head><body class="{page}">
 <nav>{nav}</nav>
 <header>
@@ -91,7 +97,7 @@ for page, (title, date, path) in pages.items():
 <path d="M16 35Q16 48 7 48Q16 48 16 61Q16 48 25 48Q16 48 16 35M98 40Q98 57 85 57Q98 57 98 74Q98 57 111 57Q98 57 98 40"/>
 </svg>
 <p>{'' if library else 'SV Cocktails · '}{date}</p><h1>{escape(title)}</h1>
-<div>{prompt}</div>
+{f'<div>{prompt}</div>' if prompt else ''}
 </header>
 <main>
 {search}
