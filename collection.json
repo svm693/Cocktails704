@@ -155,17 +155,6 @@
         "Salt"
       ]
     },
-    "espresso-salted": {
-      "name": "Espresso Martini — Sea Salt",
-      "notes": "Vodka, tequila or mezcal · coffee liqueur · espresso",
-      "steps": [
-        "1½ oz vodka, El Tequileño Blanco or 400 Conejos mezcal",
-        "¾ oz coffee liqueur",
-        "1 oz espresso",
-        "Omit the simple syrup. After pouring, add salt to the shaker and shake the remainder without ice for extra foam.",
-        "Garnish with sea salt chocolate and a coffee bean."
-      ]
-    },
     "malibu": {
       "name": "Piña Colada Malibu",
       "notes": "Malibu · pineapple · coconut",
@@ -208,14 +197,13 @@
     },
     "flower": {
       "name": "Flower Drop",
-      "notes": "Vodka · Grand Marnier · lime · soda",
+      "notes": "Vodka · St-Germain · lime · soda",
       "steps": [
         "1½ oz vodka",
-        "1 oz Grand Marnier",
+        "1 oz St-Germain",
         "½ oz lime juice",
         "4 oz club soda"
-      ],
-      "alias": "Vodka St Germain"
+      ]
     },
     "white-lady": {
       "name": "White Lady",
@@ -226,15 +214,6 @@
         "½ oz lemon juice",
         "1 egg white",
         "Dry shake first, then shake with ice."
-      ]
-    },
-    "gin-tonic": {
-      "name": "Gin Tonic",
-      "notes": "Gin · Jack Rudy tonic syrup · soda",
-      "steps": [
-        "2 oz gin",
-        "½ oz Jack Rudy tonic syrup",
-        "5 oz soda water"
       ]
     },
     "gin-toasty": {
@@ -271,12 +250,10 @@
       "name": "Lychee Martini",
       "notes": "Vodka · dry vermouth · lychee · lime",
       "steps": [
-        "1 cup ice",
         "2 oz vodka",
         "½ oz dry vermouth",
         "1 oz (2 tbsp) syrup from canned lychees",
-        "1 tbsp lime juice",
-        "Stir with ice and garnish with 2 canned lychees."
+        "1 tbsp lime juice"
       ]
     },
     "dirty": {

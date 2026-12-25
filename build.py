@@ -8,6 +8,7 @@ book = json.loads((root / 'collection.json').read_text())
 drinks = book['drinks']
 pages = {
     'library': ('SV Cocktails', 'The house collection', ''),
+    'occasions': ('Special Occasions', 'Event menus', 'special-occasions/'),
     'christmas': ('Christmas Night', 'December 25, 2026', 'christmas/2026/'),
     'nye': ('New Year’s Eve', 'December 31, 2026', 'nye/2026/'),
     'wedding': ('Camila & Samuel', 'March 10, 2026', 'wedding/'),
@@ -20,8 +21,6 @@ def card(key, page, number):
     if alias:
         name += ' · ' + alias
     steps = ''.join(f'<li>{escape(s)}</li>' for s in d['steps'])
-    if d.get('source', '').startswith('https://'):
-        steps += f'<li><a href="{escape(d["source"])}">{escape(d["credit"])}</a></li>'
     return f"""<details>
     <summary><span>{number:02}</span><strong>{escape(name)}</strong>
     <em>{escape(d['notes'])}</em></summary>
@@ -31,7 +30,9 @@ def card(key, page, number):
 for page, (title, date, path) in pages.items():
     library = page == 'library'
     prefix = '../' * path.count('/') or './'
-    if library:
+    if page == 'occasions':
+        keys = []
+    elif library:
         keys = sorted((k for k, d in drinks.items() if d.get('library', True)),
                       key=lambda k: drinks[k]['name'])
     else:
@@ -44,14 +45,26 @@ for page, (title, date, path) in pages.items():
         keys = selected or []
     prompt = 'Tap a drink for the recipe · Serves one' if keys else 'The menu is still in the works.'
     cards = '\n'.join(card(k, page, i) for i, k in enumerate(keys, 1))
-    links = {'Christmas': 'christmas/2026/', 'New Year’s Eve': 'nye/2026/', 'Wedding': 'wedding/'}
-    nav = ''.join(f'<a href="{prefix}{url}">{label}</a>' for label,url in links.items()) if library else f'<a href="{prefix}">← All cocktails</a>'
+    nav = f'<a href="{prefix}">← All cocktails</a>'
+    if library:
+        nav = '<a href="./special-occasions/">Special Occasions</a>'
+    elif page == 'occasions':
+        prompt = 'Choose an occasion to see its menu.'
+        events = [(title + ' · Wedding' if key == 'wedding' else title, date, path) for key, (title, date, path) in pages.items()
+                  if key in book['menus']]
+        events.append(('April menu & bottle list', 'April 2026', 'april-2026.html'))
+        cards = '\n'.join(
+            f'<a class="event" href="{prefix}{url}"><strong>{escape(label)}</strong>'
+            f'<em>{escape(when)}</em><span aria-hidden="true">→</span></a>'
+            for label, when, url in events)
+    else:
+        nav += f'<a href="{prefix}special-occasions/">Special Occasions</a>'
     if page == 'wedding':
         nav += '<a href="https://tinyurl.com/camisamu">Original reception menu ↗</a>'
     search = """<input type="search" placeholder="Find a drink or ingredient" aria-label="Find a drink or ingredient">
     <p id="empty" hidden>No matches. Try another ingredient.</p>
     <script>
-    const fold = s => s.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[’']/g,'');
+    const fold = s => s.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[’']/g,'').replace(/[- ]+/g,' ');
     document.querySelector('input').oninput = e => {
       const query = fold(e.target.value.trim());
       let count = 0;
@@ -62,7 +75,6 @@ for page, (title, date, path) in pages.items():
       document.getElementById('empty').hidden = count !== 0;
     };
     </script>""" if library else ''
-    archive = '<a href="april-2026.html">April 2026 menu &amp; bottle list ↗</a>' if library else ''
     folder = root / path
     folder.mkdir(exist_ok=True, parents=True)
     (folder / 'index.html').write_text(f"""<!doctype html>
@@ -85,6 +97,6 @@ for page, (title, date, path) in pages.items():
 {search}
 {cards}
 </main>
-<footer>{archive}<p>SV Cocktails</p></footer>
+<footer><p>SV Cocktails</p></footer>
 </body></html>
 """)
