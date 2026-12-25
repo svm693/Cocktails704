@@ -17,6 +17,8 @@ pages = {
 def card(key, page, number):
     d = drinks[key]
     name = d.get('alias', d['name']) if page == 'wedding' else d['name']
+    if page == 'christmas' and key == 'puerta':
+        name = 'Mezcal La Puerta'
     alias = d.get('alias','') if page == 'library' else ''
     if alias:
         name += ' · ' + alias
@@ -45,6 +47,16 @@ for page, (title, date, path) in pages.items():
         keys = selected or []
     prompt = 'Tap a drink for the recipe · Serves one' if keys else 'The menu is still in the works.'
     cards = '\n'.join(card(k, page, i) for i, k in enumerate(keys, 1))
+    if page == 'christmas' and keys:
+        prompt = 'Tap a cocktail to see the recipe.'
+        opening, *choices = [card(k, page, i) for i, k in enumerate(keys, 1)]
+        cards = f"""<section><h2>Welcome drink</h2>
+{opening}</section>
+<section><h2>Cocktails</h2>
+{''.join(choices)}</section>
+<section><h2>To finish</h2>
+<p class="dessert"><span>{len(keys)+1:02}</span><strong>Dessert Wine</strong></p></section>
+<aside>White and red wine are available throughout the evening.<br>Special drinks are available upon request.</aside>"""
     nav = f'<a href="{prefix}">← All cocktails</a>'
     if library:
         nav = '<a href="./special-occasions/">Special Occasions</a>'
@@ -87,7 +99,7 @@ for page, (title, date, path) in pages.items():
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title) if library else escape(title) + ' · SV Cocktails'}</title>
-<link rel="stylesheet" href="{prefix}bar.css{"?v=occasions2" if page == "occasions" else ""}">
+<link rel="stylesheet" href="{prefix}bar.css{"?v=occasions2" if page == "occasions" else "?v=xmas26-menu" if page == "christmas" else ""}">
 </head><body class="{page}">
 <nav>{nav}</nav>
 <header>

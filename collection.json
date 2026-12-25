@@ -335,7 +335,9 @@
   },
   "menus": {
     "christmas": [
-      "christmas-spritz"
+      "christmas-spritz",
+      "puerta",
+      "paloma"
     ],
     "nye": null,
     "wedding": [

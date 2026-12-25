@@ -46,3 +46,11 @@ li::marker {color:var(--gold)}
 .occasion-picker :is(summary,.event):hover {background:#ffffff0a}
 .occasion-picker :focus-visible {outline-offset:-4px}
 @media(max-width:480px){.occasion-picker summary,.occasion-picker .event {padding:15px 16px}}
+
+.christmas main {max-width:680px;margin:auto}
+.christmas h2 {margin:0 0 10px;font:600 13px/1.6 system-ui;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.christmas section + section {margin-top:28px}
+.christmas details:last-child {border-bottom:none}
+.christmas summary,.christmas .dessert {grid-template-columns:26px minmax(0,1fr) 20px;gap:6px 10px;padding:18px 0}
+.christmas .dessert {display:grid;align-items:center;margin:0;border-top:1px solid #ffffff38}
+.christmas aside {margin-top:20px;padding:20px 8px;text-align:center;border-block:1px solid #e7c48770;color:#fff1dc;font:italic 18px/1.6 Georgia,serif}
